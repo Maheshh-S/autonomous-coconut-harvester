@@ -167,3 +167,6 @@ Project Report/SS/
 # of figures already tracked under paper/latex/figures/ (or figures/extracted/)
 # and main.tex references none of them — kept locally, out of the repo.
 paper/latex/figures/Research-paper-Imgs/
+
+# Viva / interview prep (local only)
+/interview-viva/

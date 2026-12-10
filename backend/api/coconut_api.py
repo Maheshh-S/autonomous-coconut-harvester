@@ -31,9 +31,17 @@ async def detect_coconuts(file: UploadFile = File(...)):
             cls = int(box.cls[0])
             label = coconut_model.names[cls]
 
+            x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
+
             coconuts.append({
                 "ripeness": label,
-                "confidence": float(box.conf[0])
+                "confidence": float(box.conf[0]),
+                # Additive (demo-lab sandbox): box coords so clients can draw
+                # interactive overlays. Existing consumers ignore extra keys.
+                "x1": x1,
+                "y1": y1,
+                "x2": x2,
+                "y2": y2
             })
 
     annotated = results[0].plot()

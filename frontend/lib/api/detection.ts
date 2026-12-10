@@ -27,7 +27,40 @@ function getApiUrl(path: string) {
   return `${API_BASE_URL}${path}`
 }
 
-export async function detectTrees(image: File) {
+// Stateless single-image inference shapes (POST /detect/trees, /detect/coconuts).
+// Coords on coconut detections are additive (demo-lab sandbox draws interactive
+// boxes); older consumers simply ignore them.
+export type TreeDetectionBox = {
+  id: number
+  x1: number
+  y1: number
+  x2: number
+  y2: number
+  confidence: number
+}
+
+export type CoconutDetectionBox = {
+  ripeness: string
+  confidence: number
+  x1?: number
+  y1?: number
+  x2?: number
+  y2?: number
+}
+
+export type DetectTreesResponse = {
+  trees_detected: number
+  trees: TreeDetectionBox[]
+  annotated_image: string
+}
+
+export type DetectCoconutsResponse = {
+  coconuts_detected: number
+  detections: CoconutDetectionBox[]
+  annotated_image: string
+}
+
+export async function detectTrees(image: File): Promise<DetectTreesResponse> {
 
   const formData = new FormData()
   formData.append("file", image)
@@ -44,7 +77,7 @@ export async function detectTrees(image: File) {
   return res.json()
 }
 
-export async function detectCoconuts(image: File) {
+export async function detectCoconuts(image: File): Promise<DetectCoconutsResponse> {
 
   const formData = new FormData()
   formData.append("file", image)

@@ -604,3 +604,16 @@ html.lenis body {
   0% { transform: scale(1); opacity: 0.8; }
   100% { transform: scale(3); opacity: 0; }
 }
+
+/* Demo Lab process motion. Keyframes exist only when the user allows motion,
+   so reduced-motion users get instant state changes instead. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes demo-chip-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes demo-box-in {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: none; }
+  }
+}
