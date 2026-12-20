@@ -152,11 +152,11 @@ If they dig deeper:
 
 </details>
 
-### Q14. ⭐⭐ How is the viva password different from the main platform’s authentication?
+### Q14. ⭐⭐ How is access to the viva route handled?
 
 <details><summary><b>Say this:</b></summary>
 
-"The new shared password protects only the `/viva` study route. The deployed farm platform itself still has no user authentication, which is a documented limitation. The viva code is stored in a server-side deployment secret, never in the bundle, and a successful entry creates a one-day signed HTTP-only cookie. That small gate is not a replacement for multi-user product authentication."
+"The `/viva` route is available directly by URL and does not ask for a password or create a session. It is intended as a study page shared by link with our friends and teammates. The main farm platform also does not currently provide user authentication, which remains a documented limitation."
 
 </details>
 
