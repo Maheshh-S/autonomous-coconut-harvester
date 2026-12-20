@@ -617,3 +617,164 @@ html.lenis body {
     to { opacity: 1; transform: none; }
   }
 }
+
+/* ============================================================
+   Viva library — focused reading surface within the Veraxis shell
+   ============================================================ */
+.viva-page {
+  --viva-ink: #1e2a20;
+  --viva-muted: #566254;
+  --viva-line: #d9e0d3;
+  --viva-paper: #fff;
+  max-width: 1510px;
+  margin: 0 auto;
+  padding: 0 34px 68px;
+  color: var(--viva-ink);
+}
+.viva-progress-track { position: sticky; top: 0; z-index: 20; height: 3px; margin: 0 -34px; background: transparent; }
+.viva-progress-track span { display: block; height: 100%; background: var(--color-accent); transition: width 140ms linear; }
+.viva-topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 58px; border-bottom: 1px solid var(--viva-line); }
+.viva-wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--viva-ink); text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+.viva-brand-icon { display: grid; width: 31px; height: 31px; place-items: center; color: white; background: var(--color-accent); border-radius: 9px; }
+.viva-wordmark i { color: var(--viva-muted); font-style: normal; font-weight: 550; letter-spacing: .06em; }
+.viva-top-actions { display: flex; align-items: center; gap: 16px; }
+.viva-progress-label { color: var(--viva-muted); font-size: 12px; }
+.viva-quiet-button { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 8px; padding: 0 9px; color: var(--viva-muted); background: transparent; font: inherit; font-size: 12px; cursor: pointer; }
+.viva-quiet-button:hover { background: var(--color-surface-2); color: var(--viva-ink); }
+.viva-page kbd { display: inline-flex; min-width: 22px; min-height: 21px; align-items: center; justify-content: center; border: 1px solid var(--viva-line); border-radius: 5px; padding: 0 5px; color: var(--viva-muted); background: white; font: 11px var(--font-mono); }
+.viva-intro { display: flex; align-items: end; justify-content: space-between; gap: 40px; padding: 38px 4px 31px; }
+.viva-kicker { margin: 0 0 11px; color: var(--color-accent-deep); font: 700 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.viva-intro h1 { margin: 0; color: var(--viva-ink); font-size: clamp(34px, 3.5vw, 49px); font-weight: 680; letter-spacing: -.045em; line-height: 1.05; text-wrap: balance; }
+.viva-intro h1 em { color: var(--color-accent-deep); font-style: normal; }
+.viva-intro-copy { max-width: 590px; margin: 14px 0 0; color: var(--viva-muted); font-size: 15px; line-height: 1.65; }
+.viva-intro-note { display: grid; width: min(285px, 32%); gap: 7px; border-left: 2px solid var(--color-accent); padding: 3px 0 3px 16px; }
+.viva-intro-note span { color: var(--viva-muted); font: 700 9px var(--font-mono); letter-spacing: .11em; }
+.viva-intro-note strong { font-size: 14px; }
+.viva-intro-note small { color: var(--viva-muted); font-size: 12px; line-height: 1.5; }
+.viva-toolbar { position: sticky; top: 3px; z-index: 15; display: flex; align-items: center; gap: 9px; border: 1px solid var(--viva-line); border-radius: 12px; padding: 8px; background: rgb(255 255 255 / .97); box-shadow: 0 7px 20px rgb(34 48 34 / .045); }
+.viva-search-wrap { display: flex; min-width: 180px; min-height: 42px; flex: 1; align-items: center; gap: 10px; padding: 0 11px; color: var(--viva-muted); }
+.viva-search-wrap input { min-width: 0; flex: 1; border: 0; outline: 0; color: var(--viva-ink); background: transparent; font: inherit; font-size: 14px; }
+.viva-search-wrap input::placeholder { color: #687466; opacity: 1; }
+.viva-search-wrap button { display: grid; width: 30px; height: 30px; place-items: center; border: 0; border-radius: 6px; color: inherit; background: transparent; cursor: pointer; }
+.viva-search-wrap > kbd { gap: 3px; padding: 0 6px; }
+.viva-toolbar-action { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 7px; border: 1px solid transparent; border-radius: 8px; padding: 0 11px; color: var(--viva-muted); background: transparent; font: 600 12px var(--font-sans); white-space: nowrap; cursor: pointer; }
+.viva-toolbar-action:hover { border-color: var(--viva-line); color: var(--viva-ink); background: #f8faf6; }
+.viva-mobile-sections { display: none; }
+.viva-search-results { position: relative; z-index: 16; margin-top: 8px; overflow: hidden; border: 1px solid var(--viva-line); border-radius: 12px; background: white; box-shadow: 0 14px 34px rgb(28 39 28 / .12); }
+.viva-search-head { display: flex; justify-content: space-between; gap: 14px; padding: 13px 17px; border-bottom: 1px solid var(--viva-line); font-size: 13px; }
+.viva-search-head span { color: var(--viva-muted); font-size: 12px; }
+.viva-search-results ul { max-height: 390px; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.viva-search-results li + li { border-top: 1px solid #edf0ea; }
+.viva-search-results li button { display: flex; width: 100%; min-height: 58px; align-items: center; justify-content: space-between; gap: 16px; border: 0; padding: 10px 17px; color: var(--viva-ink); background: white; text-align: left; cursor: pointer; }
+.viva-search-results li button:hover { background: #f5f8f2; }
+.viva-search-results li b, .viva-search-results li small { display: block; }
+.viva-search-results li b { font-size: 13px; }
+.viva-search-results li small { margin-top: 4px; color: var(--viva-muted); font-size: 11px; }
+.viva-search-results > p { margin: 0; padding: 16px; color: var(--viva-muted); font-size: 13px; }
+.viva-layout { display: grid; grid-template-columns: 255px minmax(0, 1fr); align-items: start; gap: 27px; margin-top: 21px; }
+.viva-sidebar { position: sticky; top: 76px; max-height: calc(100dvh - 92px); overflow: auto; padding-right: 4px; }
+.viva-sidebar-label { display: flex; justify-content: space-between; gap: 6px; padding: 8px 9px 11px; color: var(--viva-muted); font: 700 9px var(--font-mono); letter-spacing: .08em; }
+.viva-topic-list { display: grid; gap: 3px; }
+.viva-topic { display: flex; min-height: 54px; align-items: center; gap: 10px; border: 1px solid transparent; border-radius: 9px; padding: 7px 9px; color: var(--viva-ink); background: transparent; text-align: left; cursor: pointer; }
+.viva-topic:hover { background: rgb(255 255 255 / .75); }
+.viva-topic.is-active { border-color: #cfe0c8; background: #f1f7ed; }
+.viva-topic-number { display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; border: 1px solid var(--viva-line); border-radius: 8px; color: var(--viva-muted); background: white; font: 11px var(--font-mono); }
+.viva-topic-number.is-done { border-color: #b4d3a7; color: var(--color-accent-deep); }
+.viva-topic-text { display: block; min-width: 0; flex: 1; }
+.viva-topic-text > span { display: block; overflow: hidden; font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.viva-topic-text small { display: block; margin-top: 3px; color: var(--viva-muted); font-size: 10px; }
+.viva-topic-arrow { color: var(--color-accent-deep); }
+.viva-question-nav { display: grid; gap: 2px; margin-top: 22px; border-top: 1px solid var(--viva-line); padding: 13px 8px 0; }
+.viva-question-nav p { margin: 0 0 5px; color: var(--viva-muted); font: 700 9px var(--font-mono); letter-spacing: .08em; }
+.viva-question-nav button { overflow: hidden; border: 0; border-radius: 5px; padding: 6px 4px; color: #53604f; background: transparent; text-align: left; text-overflow: ellipsis; white-space: nowrap; font: 11px var(--font-sans); cursor: pointer; }
+.viva-question-nav button:hover { color: var(--color-accent-deep); background: white; }
+.viva-shortcut-hint { display: flex; align-items: center; gap: 9px; margin: 17px 8px 0; border-top: 1px solid var(--viva-line); padding-top: 13px; color: var(--viva-muted); }
+.viva-shortcut-hint span { display: flex; gap: 4px; }
+.viva-shortcut-hint small { font-size: 10px; }
+.viva-content { min-width: 0; border: 1px solid var(--viva-line); border-radius: 13px; padding: 21px clamp(18px, 3vw, 42px) 22px; background: var(--viva-paper); box-shadow: 0 9px 28px rgb(35 49 33 / .035); }
+.viva-doc-meta { display: flex; min-height: 31px; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 18px; color: var(--viva-muted); font-size: 11px; }
+.viva-owner { border-radius: 5px; padding: 4px 7px; color: var(--color-accent-deep); background: #edf5e9; font-size: 10px; font-weight: 700; }
+.viva-done-button { display: inline-flex; min-height: 34px; align-items: center; gap: 6px; margin-left: auto; border: 1px solid var(--viva-line); border-radius: 7px; padding: 0 9px; color: var(--viva-muted); background: white; font: 600 11px var(--font-sans); cursor: pointer; }
+.viva-done-button:hover, .viva-done-button.is-done { border-color: #b9d6ad; color: var(--color-accent-deep); background: #f2f8ef; }
+.viva-markdown { max-width: 76ch; margin: 0 auto; }
+.viva-markdown-title { margin: 4px 0 15px; color: var(--viva-ink); font-size: 30px; font-weight: 690; letter-spacing: -.035em; line-height: 1.16; text-wrap: balance; }
+.viva-markdown-h2 { margin: 30px 0 11px; color: var(--viva-ink); font-size: 20px; font-weight: 680; line-height: 1.3; text-wrap: balance; }
+.viva-question-heading { scroll-margin-top: 88px; margin: 31px 0 8px; border-top: 1px solid #e8ece5; padding-top: 18px; color: var(--viva-ink); font-size: 17px; font-weight: 690; line-height: 1.4; text-wrap: pretty; }
+.viva-question-heading:focus { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.viva-prose { margin: 8px 0; color: var(--viva-ink); font-size: 15px; line-height: 1.72; text-wrap: pretty; }
+.viva-callout { margin: 12px 0; border-left: 3px solid var(--color-accent); border-radius: 0 8px 8px 0; padding: 12px 15px; color: #293c25; background: #f1f7ed; font-size: 14px; line-height: 1.65; }
+.viva-list { margin: 9px 0 15px; padding-left: 21px; color: var(--viva-ink); font-size: 14px; line-height: 1.7; }
+.viva-list li { margin: 4px 0; }
+.viva-answer { margin: 10px 0 18px; overflow: hidden; border: 1px solid #d4e4cd; border-radius: 9px; background: #f6faf3; }
+.viva-answer-toggle { display: flex; width: 100%; min-height: 46px; align-items: center; gap: 10px; border: 0; padding: 10px 14px; color: var(--color-accent-deep); background: transparent; text-align: left; font: 650 13px var(--font-sans); cursor: pointer; }
+.viva-answer-toggle:hover { background: #edf5e9; }
+.viva-answer-label { flex: 1; }
+.viva-answer-body { border-top: 1px solid #dce9d6; padding: 5px 15px 13px; color: var(--viva-ink); font-size: 14px; line-height: 1.68; }
+.viva-answer-body p { margin: 8px 0; }
+.viva-answer-body ul { margin: 8px 0; padding-left: 20px; }
+.viva-markdown img { display: block; max-width: 100%; height: auto; margin: 15px auto 21px; border: 1px solid var(--viva-line); border-radius: 9px; background: #fff; }
+.viva-markdown table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.55; }
+.viva-markdown th { border-bottom: 2px solid #cdd8c7; padding: 8px 9px; color: var(--viva-ink); background: #f2f6ef; text-align: left; }
+.viva-markdown td { border-bottom: 1px solid #e4e9e0; padding: 8px 9px; color: #394337; vertical-align: top; }
+.viva-markdown a { color: var(--color-accent-deep); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.viva-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 30px; border-top: 1px solid var(--viva-line); padding-top: 15px; }
+.viva-pagination button { display: inline-flex; min-height: 40px; align-items: center; gap: 7px; border: 1px solid var(--viva-line); border-radius: 7px; padding: 0 11px; color: var(--viva-ink); background: white; font: 600 12px var(--font-sans); cursor: pointer; }
+.viva-pagination button:hover:not(:disabled) { border-color: #b4cba9; background: #f5f9f2; }
+.viva-pagination button:disabled { opacity: .38; cursor: not-allowed; }
+.viva-pagination > span { color: var(--viva-muted); font: 11px var(--font-mono); }
+.viva-pagination > span i { margin: 0 4px; color: #929c8e; font-style: normal; }
+.viva-mobile-topic-panel { display: none; }
+.viva-dialog-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 18px; background: rgb(19 26 19 / .42); }
+.viva-shortcuts-dialog { position: relative; width: min(430px, 100%); border: 1px solid var(--viva-line); border-radius: 14px; padding: 26px; background: white; box-shadow: 0 24px 70px rgb(0 0 0 / .2); }
+.viva-shortcuts-dialog h2 { margin: 0 0 17px; font-size: 22px; letter-spacing: -.025em; }
+.viva-dialog-close { position: absolute; top: 13px; right: 13px; display: grid; width: 34px; height: 34px; place-items: center; border: 0; border-radius: 7px; color: var(--viva-muted); background: transparent; cursor: pointer; }
+.viva-shortcuts-dialog dl { margin: 0 0 18px; }
+.viva-shortcuts-dialog dl div { display: grid; grid-template-columns: 135px 1fr; gap: 12px; border-top: 1px solid #e8ece5; padding: 10px 0; }
+.viva-shortcuts-dialog dt { display: flex; align-items: center; gap: 4px; }
+.viva-shortcuts-dialog dd { margin: 0; color: var(--viva-muted); font-size: 12px; }
+.viva-unlock { display: flex; width: 100%; min-height: 45px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 8px; color: white; background: var(--color-accent-deep); font: 650 13px var(--font-sans); cursor: pointer; }
+.viva-unlock:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 1150px) {
+  .viva-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 17px; }
+  .viva-question-nav { display: none; }
+}
+@media (max-width: 820px) {
+  .viva-page { padding-right: 19px; padding-left: 19px; }
+  .viva-progress-track { margin-right: -19px; margin-left: -19px; }
+  .viva-intro { padding-top: 30px; }
+  .viva-layout { display: block; }
+  .viva-sidebar { display: none; }
+  .viva-mobile-sections { display: inline-flex; }
+  .viva-mobile-topic-panel { display: block; margin: 10px 0 0; border: 1px solid var(--viva-line); border-radius: 10px; padding: 8px; background: white; }
+  .viva-mobile-topic-panel .viva-topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .viva-toolbar { top: 3px; }
+}
+@media (max-width: 560px) {
+  .viva-page { padding-right: 12px; padding-left: 12px; }
+  .viva-progress-track { margin-right: -12px; margin-left: -12px; }
+  .viva-topbar { min-height: 52px; }
+  .viva-wordmark { font-size: 10px; }
+  .viva-top-actions { gap: 4px; }
+  .viva-progress-label { display: none; }
+  .viva-intro { display: block; padding: 25px 2px 22px; }
+  .viva-intro h1 { font-size: 36px; }
+  .viva-intro-copy { font-size: 14px; }
+  .viva-intro-note { width: auto; margin-top: 18px; }
+  .viva-toolbar { flex-wrap: wrap; gap: 3px; }
+  .viva-search-wrap { flex-basis: 100%; }
+  .viva-toolbar-action { min-height: 36px; flex: 1; font-size: 11px; }
+  .viva-mobile-topic-panel .viva-topic-list { grid-template-columns: 1fr; }
+  .viva-content { padding: 15px 14px 18px; }
+  .viva-markdown-title { font-size: 25px; }
+  .viva-question-heading { font-size: 16px; }
+  .viva-done-button { margin-left: 0; }
+  .viva-pagination { gap: 4px; }
+  .viva-pagination button { padding: 0 7px; font-size: 11px; }
+  .viva-pagination > span { font-size: 10px; }
+  .viva-search-head { display: block; }
+  .viva-search-head span { display: block; margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viva-progress-track span { transition: none; }
+  .viva-page *, .viva-page *::before, .viva-page *::after { scroll-behavior: auto !important; }
+}

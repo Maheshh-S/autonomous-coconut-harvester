@@ -34,6 +34,7 @@ backend must be running for the pages to load live data.
 | `/robot/history/[id]` | `app/robot/history/[id]/page.tsx` | Run detail (timeline, tree-activity, robot-log tabs) |
 | `/trees` | `app/trees/page.tsx` | Tree dashboard (summary from `GET /trees/summary`) |
 | `/trees/[treeId]` | `app/trees/[treeId]/page.tsx` | Single‑tree detail + coconut upload |
+| `/viva` | `app/viva/page.tsx` | Direct-link viva and interview study guide |
 
 ## Components (`components/`)
 - `AppShell` — navigation shell (desktop rail + mobile bottom nav + More sheet).
