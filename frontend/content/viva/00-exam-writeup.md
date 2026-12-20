@@ -1,61 +1,67 @@
-# Exam write-up: Veraxis coconut harvesting digital twin
+# Exam write-up: AI Powered Autonomous Coconut Harvesting System
 
-> Use this as the four-part written answer required in the examination. Keep the words in your own voice. The key scope distinction is simple: the perception and digital-twin software is implemented; the survey drone flight and coconut-climbing robot are represented by software simulation and remain proposed hardware integration.
+> **Use in the examination:** Write these four sections in your own handwriting. Keep the system scope clear: the software workflow is implemented, while drone flight and coconut-climbing robot operation are simulated for this project. Physical hardware integration and field validation are future work.
 
 ## 1. Aim
 
-To design and implement a digital-twin platform that helps organise coconut harvesting by recording plantation trees, estimating coconut maturity from images, planning harvest missions, and demonstrating robot execution in simulation.
+The aim of this project is to develop an AI-powered autonomous coconut harvesting system that can observe a coconut plantation, identify trees and assess coconut maturity, plan which trees should be harvested, and guide a coconut-climbing robot through the planned work. The system is designed to reduce the need for a person to climb trees and to support safer, more organised harvesting. Its software is prepared to connect with physical equipment; in the present project, the drone survey and robot operation are demonstrated through software simulation.
 
 ## 2. Objectives
 
-1. Accept plantation survey images and arrange them in a planned grid.
-2. Detect coconut palms and match detections across surveys to persistent tree records.
-3. Present the surveyed farm and tree information in an interactive digital twin.
-4. Classify coconuts in close-up images as mature, potential, or premature, then store each inspection as an inventory snapshot.
-5. Plan a harvest mission from the latest inventory and order eligible trees using a nearest-neighbour route.
-6. Demonstrate mission execution with a simulated coconut-climbing robot, a guarded state machine, and live telemetry.
-7. Preserve mission and inspection history so the workflow can be reviewed and evaluated.
+1. **Survey and identify coconut trees:** Use plantation survey images and a YOLOv8 model to detect coconut palms and create persistent, GPS-tagged tree records that can be matched across repeat surveys.
+2. **Assess coconut maturity:** Analyse close-up inspection images with a second YOLOv8 model and classify coconuts as mature, potential, or premature.
+3. **Maintain plantation inventory:** Save the results of each tree inspection as an inventory snapshot so the latest coconut counts can be used for planning and review.
+4. **Plan harvest work:** Select trees from the latest inventory according to the harvest preferences and arrange them into an ordered mission route.
+5. **Demonstrate robot operation:** Run the mission with a simulated coconut-climbing robot and record its state and telemetry throughout the mission.
+6. **Support monitoring and review:** Provide a web platform for viewing plantation trees, inspection information, mission progress, and mission history.
 
-## 3. Methodology and block diagram
+## 3. Methodology with block diagram
 
-The workflow starts with plantation survey images. The software tiles images to planned grid positions, detects trees with a YOLOv8 model, and matches each detection to a permanent tree using GPS proximity and bounding-box geometry. Close-up inspection images go through a second YOLOv8 model. Its maturity counts are saved as an immutable inventory snapshot. The planner builds a mission from the latest snapshot, and the robot simulator executes that mission while the backend records state, telemetry, and history.
+The system begins with plantation survey images. The survey workflow arranges the images into a grid and uses a YOLOv8 tree model to find coconut palms. The backend matches detections with existing trees using location and image geometry, then stores permanent tree records for the plantation viewer. During inspection, close-up images are processed by a second YOLOv8 model to estimate coconut maturity. The resulting counts are saved as an inventory snapshot. The harvest planner uses the latest inventory and the selected preferences to create an ordered mission. A simulated coconut-climbing robot then steps through the mission, while the backend records mission state, telemetry, and history.
 
-![Hand-drawn exam block diagram of the Veraxis methodology](images/exam-methodology-block-diagram.png)
+![Methodology block diagram for the AI Powered Autonomous Coconut Harvesting System](images/exam-methodology-block-diagram.png)
 
-### How to redraw it in the exam
+### How to draw the block diagram in the exam
 
-Draw five boxes across the top from left to right: **Drone survey (simulated)** → **Survey images and grid tiling** → **YOLOv8 tree detection** → **GPS and geometry matching** → **Digital twin and permanent tree records**. From the last box, draw one arrow down to **Close-up inspection images**. Continue across the second row toward the left: **YOLOv8 ripeness classification** → **Inventory snapshot** → **Nearest-neighbour harvest mission** → **Robot mission simulation**. Under the last row, add **Backend stores state and telemetry → mission history**. Label the drone and robot as simulated so the diagram does not imply that physical machines were built.
+Draw the main flow from left to right:
 
-### Spoken explanation
+**Plantation survey images** → **Image grid and tiling** → **YOLOv8 coconut-tree detection** → **GPS and geometry tree matching** → **Plantation tree records and viewer**
 
-“First, survey images are uploaded and placed into a planned grid. The tree detector finds palms in those images. The backend uses each detection’s position and shape to match it with a permanent tree record, and the digital twin presents the resulting farm. Next, close-up images are classified by a ripeness model. The inspection counts become an inventory snapshot. The harvest planner selects eligible trees and orders them by a nearest-neighbour route. Finally, a simulated coconut-climbing robot runs the mission. The backend records its state and telemetry for later review. The perception and software workflow is implemented; physical drone and robot integration is still future work.”
+From **Plantation tree records and viewer**, draw a downward arrow to **Close-up inspection images**, then continue left to right:
+
+**Close-up inspection images** → **YOLOv8 maturity classification** → **Inventory snapshot** → **Harvest mission planning and route** → **Simulated coconut-climbing robot**
+
+Draw a final box below the backend-related stages: **Backend stores mission state, telemetry, and history**. Mark the survey drone and climbing robot as **simulated in this project**. This shows the complete software workflow without claiming that physical machines were built.
+
+### Short explanation to write below the diagram
+
+Survey images are arranged into a grid, and the tree detection model identifies coconut palms. The backend matches each detection with a permanent tree record. Close-up inspection images are then classified by coconut maturity, and the counts are saved as an inventory snapshot. The planner uses this inventory to prepare an ordered harvest mission. A simulated coconut-climbing robot executes the mission while the backend records its state and telemetry.
 
 ## 4. Result and outcome
 
-The project demonstrates a connected software workflow from survey images to a simulated harvest mission. In the reported demonstration, eight survey images produced eight tiles and 243 tree detections, which were matched into 243 permanent tree records. The two YOLOv8 models were evaluated on their validation splits: the tree detector reported precision 0.841, recall 0.843, and mAP@0.5 0.877; the ripeness detector reported precision 0.760, recall 0.747, and mAP@0.5 0.783. Fixed-step simulation experiments also checked repeatability, state-transition legality, route quality, and matching sensitivity.
+The project produced an integrated software platform covering plantation survey processing, coconut-tree detection and matching, maturity inspection, tree inventory, harvest planning, and simulated robot mission execution. In the reported demonstration, eight survey images produced eight tiles and 243 tree detections, which were matched to 243 permanent tree records. On their validation splits, the tree model reported precision **0.841**, recall **0.843**, and mAP@0.5 **0.877**. The maturity model reported precision **0.760**, recall **0.747**, and mAP@0.5 **0.783**. Simulation experiments also examined repeatability, legal robot-state transitions, route quality, and tree-matching sensitivity.
 
-These results show software integration and measured model/simulation behaviour. They are not a physical field trial: GPS is synthesised from the survey grid, the drone and climber are simulated, and field accuracy still needs validation with representative farm data.
+These outcomes demonstrate the connected software workflow and measured model and simulation behaviour. They do not establish field performance: the survey drone and climbing robot are simulated, GPS positions are generated from the survey grid, and the system still requires testing with representative plantation data and physical equipment.
 
-### Sources to cite in the write-up
+### Sources for the write-up
 
-- *College Project Report*: methodology and architecture (Chapters 3–4), implementation and model evaluation (Chapter 5, especially §§5.2 and 5.10), and limitations/conclusion.
-- *IRJMETS research paper*: system architecture and model evaluation sections. Use it for the stated experiment setup and results; do not describe its validation split as a test set.
-- *Research Papers and Related Work* in this guide: cite numbered references such as **[12]** only as published external work. It is not a benchmark run by our team.
+- **College Project Report:** Chapters 3–5 for the methodology, system implementation, and evaluation; use the limitations and conclusion for project scope.
+- **IRJMETS research paper:** Use its architecture and model-evaluation sections for the reported experiment setup and metrics. Describe the results as validation results, not test-set results.
 
-## Common questions after the write-up
+## Common follow-up questions
 
-### What part is actually implemented?
+### What has the team implemented?
 
-The survey image workflow, YOLO inference, tree matching, digital-twin viewer, close-up inspection workflow, inventory records, mission planning, robot simulation, telemetry, and mission history are implemented in software.
+The team implemented the software for survey image processing, tree detection and matching, plantation viewing, coconut inspection, inventory records, harvest planning, robot mission simulation, telemetry, and mission history.
 
-### Did the team build the coconut-climbing robot?
+### Did the team build a physical coconut-climbing robot?
 
-No. Mission movement and harvesting are simulated. The mechanical climber, grasping and cutting system, farm sensors, and field operation remain proposed integration and validation work.
+No. The robot mission is simulated in software. Building and testing the climbing mechanism and harvesting equipment are future work.
 
-### Why is the project useful if the robot is simulated?
+### Why is the system useful if the robot is simulated?
 
-The software workflow can be exercised and measured before risking hardware. It establishes the data model, planning rules, state transitions, and telemetry contracts that a future device adapter would need. Simulation does not prove that a physical robot can climb or harvest safely; that requires prototype and field tests.
+The software lets the team exercise the full data and mission workflow before connecting physical equipment. It also defines how mission commands, robot states, and telemetry fit into the platform. Simulation helps test software behaviour, but a physical prototype and field trials are still needed to establish climbing and harvesting safety.
 
-### What is the main contribution?
+### What is the main contribution of the project?
 
-The contribution is the integration of tree detection and persistent matching, a plantation digital twin, per-tree maturity inventory, harvest planning, and observable robot-mission simulation in one software platform. The project does not claim a new YOLO architecture or a completed physical harvesting robot.
+The project connects plantation tree detection and records, coconut maturity inspection, inventory, harvest planning, and robot mission monitoring in one platform. It applies existing YOLOv8 models as part of this workflow; it does not claim to have invented a new YOLO architecture or completed a physical harvesting robot.

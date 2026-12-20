@@ -7,9 +7,11 @@ import { CaretDoubleDown, CaretDoubleUp } from "@phosphor-icons/react"
 import { isValidElement, useState, type ReactNode } from "react"
 import { vivaAnchor } from "@/lib/viva-format"
 
-function Answer({ children }: { children?: ReactNode }) {
+function Answer({ children, components }: { children?: ReactNode; components: Components }) {
   const [open, setOpen] = useState(false)
   const [summary, ...body] = String(children ?? "").trim().split("\n")
+  let answer = body.join("\n").trim()
+  if (answer.startsWith('"') && answer.endsWith('"')) answer = answer.slice(1, -1)
   return (
     <div className="viva-answer">
       <button
@@ -22,7 +24,7 @@ function Answer({ children }: { children?: ReactNode }) {
         {open ? <CaretDoubleUp size={18} /> : <CaretDoubleDown size={18} />}
       </button>
       {open ? (
-        <div className="viva-answer-body"><ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{body.join("\n")}</ReactMarkdown></div>
+        <div className="viva-answer-body"><ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>{answer}</ReactMarkdown></div>
       ) : null}
     </div>
   )
@@ -35,12 +37,15 @@ function headingText(value: ReactNode): string {
   return ""
 }
 
-export const markdownComponents: Components = {
-  pre: ({ children }) => isValidElement(children) && children.type === Answer ? children : (
-    <pre style={{ background: "#0d120c", color: "#d7f5c8", borderRadius: "var(--radius-md)", padding: 16, overflowX: "auto", fontSize: 13, lineHeight: 1.6, margin: "12px 0" }}>{children}</pre>
-  ),
+export function createMarkdownComponents(onGuideLink?: (href: string) => void): Components {
+  const components: Components = {
+  pre: ({ children }) => {
+    const code = isValidElement<{ className?: string }>(children) ? children.props.className : undefined
+    if (code?.includes("language-viva-answer")) return children
+    return <pre className="viva-code-block">{children}</pre>
+  },
   code: ({ className, children }) => {
-    if (className === "language-viva-answer") return <Answer>{children}</Answer>
+    if (className === "language-viva-answer") return <Answer components={components}>{children}</Answer>
     return <code className={className} style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: "0.88em", background: "var(--color-surface-3)", borderRadius: 5, padding: "1px 5px" }}>{children}</code>
   },
   img: ({ src, alt }) => {
@@ -105,8 +110,8 @@ export const markdownComponents: Components = {
   li: ({ children }) => <li>{children}</li>,
   strong: ({ children }) => <strong style={{ fontWeight: 700 }}>{children}</strong>,
   table: ({ children }) => (
-    <div style={{ overflowX: "auto", margin: "12px 0" }}>
-      <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 14, lineHeight: 1.5 }}>{children}</table>
+    <div style={{ maxWidth: "100%", overflow: "hidden", margin: "12px 0" }}>
+      <table style={{ borderCollapse: "collapse", tableLayout: "fixed", width: "100%", fontSize: 14, lineHeight: 1.5, overflowWrap: "anywhere" }}>{children}</table>
     </div>
   ),
   th: ({ children }) => (
@@ -128,15 +133,14 @@ export const markdownComponents: Components = {
       {children}
     </td>
   ),
-  a: ({ href, children }) => (
-    <a
-      href={href}
-      target={href?.startsWith("http") ? "_blank" : undefined}
-      rel="noreferrer"
-      style={{ color: "var(--color-accent-deep)", fontWeight: 600, textDecoration: "underline" }}
-    >
-      {children}
-    </a>
-  ),
+  a: ({ href, children }) => {
+    const guideLink = href?.match(/(?:^|\/)([\w-]+\.md)(?:#.*)?$/i)
+    if (guideLink) return <a href={href} onClick={(event) => { event.preventDefault(); onGuideLink?.(guideLink[1]) }} style={{ color: "var(--color-accent-deep)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 2 }}>{children}</a>
+    return <a href={href} target={href?.startsWith("http") ? "_blank" : undefined} rel="noreferrer" style={{ color: "var(--color-accent-deep)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 2 }}>{children}</a>
+  },
   hr: () => <hr style={{ border: "none", borderTop: "1px solid var(--color-line)", margin: "24px 0" }} />,
+  }
+  return components
 }
+
+export const markdownComponents = createMarkdownComponents()

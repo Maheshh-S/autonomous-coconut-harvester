@@ -621,12 +621,15 @@ html.lenis body {
 /* ============================================================
    Viva library — focused reading surface within the Veraxis shell
    ============================================================ */
+body:has(.viva-page) .rail,
+body:has(.viva-page) .botnav { display: none; }
+body:has(.viva-page) .content { margin-left: 0; padding-bottom: 0; }
 .viva-page {
   --viva-ink: #1e2a20;
   --viva-muted: #566254;
   --viva-line: #d9e0d3;
   --viva-paper: #fff;
-  max-width: 1510px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 34px 68px;
   color: var(--viva-ink);
@@ -642,16 +645,16 @@ html.lenis body {
 .viva-quiet-button { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 8px; padding: 0 9px; color: var(--viva-muted); background: transparent; font: inherit; font-size: 12px; cursor: pointer; }
 .viva-quiet-button:hover { background: var(--color-surface-2); color: var(--viva-ink); }
 .viva-page kbd { display: inline-flex; min-width: 22px; min-height: 21px; align-items: center; justify-content: center; border: 1px solid var(--viva-line); border-radius: 5px; padding: 0 5px; color: var(--viva-muted); background: white; font: 11px var(--font-mono); }
-.viva-intro { display: flex; align-items: end; justify-content: space-between; gap: 40px; padding: 38px 4px 31px; }
+.viva-intro { display: flex; align-items: end; justify-content: space-between; gap: 40px; padding: 26px 4px 21px; }
 .viva-kicker { margin: 0 0 11px; color: var(--color-accent-deep); font: 700 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
-.viva-intro h1 { margin: 0; color: var(--viva-ink); font-size: clamp(34px, 3.5vw, 49px); font-weight: 680; letter-spacing: -.045em; line-height: 1.05; text-wrap: balance; }
+.viva-intro h1 { margin: 0; color: var(--viva-ink); font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
 .viva-intro h1 em { color: var(--color-accent-deep); font-style: normal; }
-.viva-intro-copy { max-width: 590px; margin: 14px 0 0; color: var(--viva-muted); font-size: 15px; line-height: 1.65; }
+.viva-intro-copy { max-width: 640px; margin: 8px 0 0; color: var(--viva-muted); font-size: 14px; line-height: 1.6; }
 .viva-intro-note { display: grid; width: min(285px, 32%); gap: 7px; border-left: 2px solid var(--color-accent); padding: 3px 0 3px 16px; }
 .viva-intro-note span { color: var(--viva-muted); font: 700 9px var(--font-mono); letter-spacing: .11em; }
 .viva-intro-note strong { font-size: 14px; }
 .viva-intro-note small { color: var(--viva-muted); font-size: 12px; line-height: 1.5; }
-.viva-toolbar { position: sticky; top: 3px; z-index: 15; display: flex; align-items: center; gap: 9px; border: 1px solid var(--viva-line); border-radius: 12px; padding: 8px; background: rgb(255 255 255 / .97); box-shadow: 0 7px 20px rgb(34 48 34 / .045); }
+.viva-toolbar { display: flex; align-items: center; gap: 9px; border-top: 1px solid var(--viva-line); border-bottom: 1px solid var(--viva-line); padding: 5px 0; background: transparent; }
 .viva-search-wrap { display: flex; min-width: 180px; min-height: 42px; flex: 1; align-items: center; gap: 10px; padding: 0 11px; color: var(--viva-muted); }
 .viva-search-wrap input { min-width: 0; flex: 1; border: 0; outline: 0; color: var(--viva-ink); background: transparent; font: inherit; font-size: 14px; }
 .viva-search-wrap input::placeholder { color: #687466; opacity: 1; }
@@ -671,7 +674,7 @@ html.lenis body {
 .viva-search-results li b { font-size: 13px; }
 .viva-search-results li small { margin-top: 4px; color: var(--viva-muted); font-size: 11px; }
 .viva-search-results > p { margin: 0; padding: 16px; color: var(--viva-muted); font-size: 13px; }
-.viva-layout { display: grid; grid-template-columns: 255px minmax(0, 1fr); align-items: start; gap: 27px; margin-top: 21px; }
+.viva-layout { display: grid; grid-template-columns: 230px minmax(0, 780px); align-items: start; justify-content: center; gap: 30px; margin-top: 18px; }
 .viva-sidebar { position: sticky; top: 76px; max-height: calc(100dvh - 92px); overflow: auto; padding-right: 4px; }
 .viva-sidebar-label { display: flex; justify-content: space-between; gap: 6px; padding: 8px 9px 11px; color: var(--viva-muted); font: 700 9px var(--font-mono); letter-spacing: .08em; }
 .viva-topic-list { display: grid; gap: 3px; }
@@ -691,31 +694,33 @@ html.lenis body {
 .viva-shortcut-hint { display: flex; align-items: center; gap: 9px; margin: 17px 8px 0; border-top: 1px solid var(--viva-line); padding-top: 13px; color: var(--viva-muted); }
 .viva-shortcut-hint span { display: flex; gap: 4px; }
 .viva-shortcut-hint small { font-size: 10px; }
-.viva-content { min-width: 0; border: 1px solid var(--viva-line); border-radius: 13px; padding: 21px clamp(18px, 3vw, 42px) 22px; background: var(--viva-paper); box-shadow: 0 9px 28px rgb(35 49 33 / .035); }
+.viva-content { min-width: 0; border-left: 1px solid var(--viva-line); padding: 5px 0 22px 30px; background: transparent; }
 .viva-doc-meta { display: flex; min-height: 31px; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 18px; color: var(--viva-muted); font-size: 11px; }
 .viva-owner { border-radius: 5px; padding: 4px 7px; color: var(--color-accent-deep); background: #edf5e9; font-size: 10px; font-weight: 700; }
 .viva-done-button { display: inline-flex; min-height: 34px; align-items: center; gap: 6px; margin-left: auto; border: 1px solid var(--viva-line); border-radius: 7px; padding: 0 9px; color: var(--viva-muted); background: white; font: 600 11px var(--font-sans); cursor: pointer; }
 .viva-done-button:hover, .viva-done-button.is-done { border-color: #b9d6ad; color: var(--color-accent-deep); background: #f2f8ef; }
-.viva-markdown { max-width: 76ch; margin: 0 auto; }
-.viva-markdown-title { margin: 4px 0 15px; color: var(--viva-ink); font-size: 30px; font-weight: 690; letter-spacing: -.035em; line-height: 1.16; text-wrap: balance; }
-.viva-markdown-h2 { margin: 30px 0 11px; color: var(--viva-ink); font-size: 20px; font-weight: 680; line-height: 1.3; text-wrap: balance; }
-.viva-question-heading { scroll-margin-top: 88px; margin: 31px 0 8px; border-top: 1px solid #e8ece5; padding-top: 18px; color: var(--viva-ink); font-size: 17px; font-weight: 690; line-height: 1.4; text-wrap: pretty; }
+.viva-markdown { max-width: 72ch; margin: 0; font-family: Georgia, "Times New Roman", serif; }
+.viva-markdown-title { margin: 4px 0 15px; color: var(--viva-ink); font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
+.viva-markdown-h2 { margin: 30px 0 11px; color: var(--viva-ink); font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.viva-question-heading { scroll-margin-top: 88px; margin: 31px 0 8px; border-top: 1px solid #e8ece5; padding-top: 18px; color: var(--viva-ink); font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 700; line-height: 1.4; text-wrap: pretty; }
 .viva-question-heading:focus { outline: 2px solid var(--color-accent); outline-offset: 4px; }
-.viva-prose { margin: 8px 0; color: var(--viva-ink); font-size: 15px; line-height: 1.72; text-wrap: pretty; }
+.viva-prose { margin: 9px 0; color: var(--viva-ink); font-size: 17px; line-height: 1.72; overflow-wrap: anywhere; text-wrap: pretty; }
 .viva-callout { margin: 12px 0; border-left: 3px solid var(--color-accent); border-radius: 0 8px 8px 0; padding: 12px 15px; color: #293c25; background: #f1f7ed; font-size: 14px; line-height: 1.65; }
 .viva-list { margin: 9px 0 15px; padding-left: 21px; color: var(--viva-ink); font-size: 14px; line-height: 1.7; }
 .viva-list li { margin: 4px 0; }
-.viva-answer { margin: 10px 0 18px; overflow: hidden; border: 1px solid #d4e4cd; border-radius: 9px; background: #f6faf3; }
-.viva-answer-toggle { display: flex; width: 100%; min-height: 46px; align-items: center; gap: 10px; border: 0; padding: 10px 14px; color: var(--color-accent-deep); background: transparent; text-align: left; font: 650 13px var(--font-sans); cursor: pointer; }
-.viva-answer-toggle:hover { background: #edf5e9; }
+.viva-answer { min-width: 0; margin: 10px 0 18px; border-top: 1px solid var(--viva-line); border-bottom: 1px solid var(--viva-line); background: white; }
+.viva-answer-toggle { display: flex; width: 100%; min-height: 42px; align-items: center; gap: 8px; border: 0; padding: 9px 2px; color: var(--color-accent-deep); background: transparent; text-align: left; font: 600 14px var(--font-sans); cursor: pointer; }
+.viva-answer-toggle:hover { color: #285324; background: #f7faf5; }
+.viva-answer-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .viva-answer-label { flex: 1; }
-.viva-answer-body { border-top: 1px solid #dce9d6; padding: 5px 15px 13px; color: var(--viva-ink); font-size: 14px; line-height: 1.68; }
+.viva-answer-body { min-width: 0; border-top: 1px solid var(--viva-line); padding: 8px 2px 14px; color: var(--viva-ink); font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.68; overflow-wrap: anywhere; }
 .viva-answer-body p { margin: 8px 0; }
 .viva-answer-body ul { margin: 8px 0; padding-left: 20px; }
+.viva-code-block { box-sizing: border-box; max-width: 100%; margin: 12px 0; overflow-wrap: anywhere; white-space: pre-wrap; border: 1px solid var(--viva-line); border-radius: 7px; padding: 12px 14px; color: var(--viva-ink); background: #f6f8f4; font: 13px/1.6 var(--font-mono); }
 .viva-markdown img { display: block; max-width: 100%; height: auto; margin: 15px auto 21px; border: 1px solid var(--viva-line); border-radius: 9px; background: #fff; }
-.viva-markdown table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.55; }
+.viva-markdown table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
 .viva-markdown th { border-bottom: 2px solid #cdd8c7; padding: 8px 9px; color: var(--viva-ink); background: #f2f6ef; text-align: left; }
-.viva-markdown td { border-bottom: 1px solid #e4e9e0; padding: 8px 9px; color: #394337; vertical-align: top; }
+.viva-markdown td { border-bottom: 1px solid #e4e9e0; padding: 8px 9px; color: #394337; vertical-align: top; overflow-wrap: anywhere; }
 .viva-markdown a { color: var(--color-accent-deep); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .viva-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 30px; border-top: 1px solid var(--viva-line); padding-top: 15px; }
 .viva-pagination button { display: inline-flex; min-height: 40px; align-items: center; gap: 7px; border: 1px solid var(--viva-line); border-radius: 7px; padding: 0 11px; color: var(--viva-ink); background: white; font: 600 12px var(--font-sans); cursor: pointer; }
@@ -747,7 +752,6 @@ html.lenis body {
   .viva-mobile-sections { display: inline-flex; }
   .viva-mobile-topic-panel { display: block; margin: 10px 0 0; border: 1px solid var(--viva-line); border-radius: 10px; padding: 8px; background: white; }
   .viva-mobile-topic-panel .viva-topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .viva-toolbar { top: 3px; }
 }
 @media (max-width: 560px) {
   .viva-page { padding-right: 12px; padding-left: 12px; }
@@ -764,7 +768,7 @@ html.lenis body {
   .viva-search-wrap { flex-basis: 100%; }
   .viva-toolbar-action { min-height: 36px; flex: 1; font-size: 11px; }
   .viva-mobile-topic-panel .viva-topic-list { grid-template-columns: 1fr; }
-  .viva-content { padding: 15px 14px 18px; }
+  .viva-content { border-left: 0; padding: 15px 0 18px; }
   .viva-markdown-title { font-size: 25px; }
   .viva-question-heading { font-size: 16px; }
   .viva-done-button { margin-left: 0; }

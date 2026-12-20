@@ -17,7 +17,7 @@ import {
   Question,
   X,
 } from "@phosphor-icons/react"
-import { markdownComponents } from "./markdown"
+import { createMarkdownComponents } from "./markdown"
 import type { VivaFile, VivaQuestionIndex } from "@/lib/viva"
 import { formatVivaMarkdown } from "@/lib/viva-format"
 
@@ -78,6 +78,11 @@ export default function VivaReader({ docs }: { docs: Doc[] }) {
     setQuery("")
     window.scrollTo({ top: 0, behavior: "auto" })
   }, [])
+
+  const markdownComponents = useMemo(() => createMarkdownComponents((file) => {
+    const target = docs.find((doc) => doc.meta.file === file)
+    if (target) select(target.meta.id)
+  }), [docs, select])
 
   const jumpTo = useCallback((question: VivaQuestionIndex) => {
     setActiveId(question.sectionId)
@@ -194,11 +199,10 @@ export default function VivaReader({ docs }: { docs: Doc[] }) {
 
       <div className="viva-intro">
         <div>
-          <p className="viva-kicker">PROJECT DEFENCE · TEAM STUDY GUIDE</p>
-          <h1>Know the system.<br /><em>Own every answer.</em></h1>
-          <p className="viva-intro-copy">Start with the exam write-up, then follow the project from survey images through models, backend, and harvest-mission simulation. The core software is implemented; drone flight and robot motion are simulated, and physical hardware integration is proposed.</p>
+          <p className="viva-kicker">TEAM STUDY GUIDE</p>
+          <h1>Project viva guide</h1>
+          <p className="viva-intro-copy">Start with the exam write-up, then follow the project workflow and topic questions. Software features, simulation, and proposed hardware are labelled clearly.</p>
         </div>
-        <div className="viva-intro-note"><span>START WITH</span><strong>Exam write-up</strong><small>Aim · objectives · methodology · result. Then use the short project story.</small></div>
       </div>
 
       <div className="viva-toolbar">
