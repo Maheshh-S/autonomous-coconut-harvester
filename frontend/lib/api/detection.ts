@@ -733,6 +733,8 @@ export interface RobotPlanWaypoint {
   y: number
   tree_id: number | null
   mission_item_id: number | null
+  /** Planner-assigned stop sequence (1-based); null for dock waypoints. */
+  visit_order?: number | null
 }
 export interface RobotNavPlan {
   mission_id: number | null

@@ -29,6 +29,14 @@ export default function DemoFarmView({
 }) {
   const [sel, setSel] = useState<Sel>(null)
   const [view, setView] = useState({ tx: 0, ty: 0, s: 1 })
+  // Click-to-activate (matches the real twin): wheel zoom only after a click
+  // into the farm; plain scroll keeps scrolling the page.
+  const [activated, setActivated] = useState(false)
+  const activatedRef = useRef(false)
+  const setActivatedBoth = useCallback((v: boolean) => {
+    activatedRef.current = v
+    setActivated(v)
+  }, [])
   const wrapRef = useRef<HTMLDivElement>(null)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
   const pinchDist = useRef<number | null>(null)
@@ -72,6 +80,7 @@ export default function DemoFarmView({
     const el = wrapRef.current
     if (!el) return
     const onWheel = (e: WheelEvent) => {
+      if (!activatedRef.current) return
       e.preventDefault()
       const rect = el.getBoundingClientRect()
       const cx = e.clientX - rect.left
@@ -92,6 +101,23 @@ export default function DemoFarmView({
     return () => el.removeEventListener("wheel", onWheel)
   }, [])
 
+  // Deactivate on outside click / Escape, handing scroll back to the page.
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      const el = wrapRef.current
+      if (el && !el.contains(e.target as Node)) setActivatedBoth(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActivatedBoth(false)
+    }
+    document.addEventListener("pointerdown", onDown, true)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("pointerdown", onDown, true)
+      document.removeEventListener("keydown", onKey)
+    }
+  }, [setActivatedBoth])
+
   const zoomBy = (factor: number) => {
     const el = wrapRef.current
     const cx = (el?.clientWidth ?? 0) / 2
@@ -105,6 +131,7 @@ export default function DemoFarmView({
 
   // Pointer pan + pinch (buttons keep working too).
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    setActivatedBoth(true)
     ;(e.target as HTMLElement).setPointerCapture?.(e.pointerId)
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
     if (pointers.current.size === 1) {
@@ -186,6 +213,11 @@ export default function DemoFarmView({
         onPointerUp={endPointer}
         onPointerCancel={endPointer}
         onDoubleClick={fit}
+        title={activated ? undefined : "Click to activate map zoom and pan"}
+        style={{
+          boxShadow: activated ? "inset 0 0 0 2px var(--color-accent)" : "none",
+          transition: "box-shadow 200ms ease-out",
+        }}
         className="relative h-[560px] touch-none select-none overflow-hidden rounded-lg bg-surface-sunken cursor-grab active:cursor-grabbing"
       >
         <div

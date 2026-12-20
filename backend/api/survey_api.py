@@ -665,14 +665,32 @@ def match_trees_for_mission(db, mission_id: int) -> int:
             tile.image_height = int(img_h)
 
         detections = dets_by_tile.get(tile.id, [])
-        for d in detections:
+        # Create new trees nearest the dock (mission base) first, so write-once
+        # codes radiate outward from the origin/reading order instead of raw
+        # YOLO emission order. Matching decisions are score-based and unaffected;
+        # only creation order changes. Tie-break is the stored detection index.
+        projected = []
+        for d0 in detections:
+            cx0 = (d0.x1 + d0.x2) / 2.0
+            cy0 = (d0.y1 + d0.y2) / 2.0
+            lat0, lon0 = project_detection_gps(
+                base_lat, base_lon, row, col, img_w, img_h, cx0, cy0
+            )
+            projected.append(
+                (
+                    gps_distance(lat0, lon0, base_lat, base_lon),
+                    d0.detection_index,
+                    d0,
+                    lat0,
+                    lon0,
+                )
+            )
+        projected.sort(key=lambda item: (item[0], item[1]))
+        for _dist_from_base, _det_idx, d, lat, lon in projected:
             cx = (d.x1 + d.x2) / 2.0
             cy = (d.y1 + d.y2) / 2.0
             bw = d.x2 - d.x1
             bh = d.y2 - d.y1
-            lat, lon = project_detection_gps(
-                base_lat, base_lon, row, col, img_w, img_h, cx, cy
-            )
 
             # Step 1+2: candidate search by projected GPS, then geometry compare.
             best = None

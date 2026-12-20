@@ -414,7 +414,7 @@ export default function TreeDetailsDrawer({
                     ]
                       .filter(Boolean)
                       .join(", ") || t("noneValue")
-                  : "—"}
+                  : t("noInventory")}
               </Row>
               <Row label={t("status")}>
                 {detail?.harvest

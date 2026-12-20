@@ -126,6 +126,15 @@ export default function FarmViewer({
   const lastFrameRef = useRef(0)
 
   const [dragging, setDragging] = useState(false)
+  // Click-to-activate: plain page scroll must not hijack the map. Wheel zoom
+  // engages only after the user clicks into the viewer; clicking outside the
+  // viewer host or pressing Escape deactivates again.
+  const [activated, setActivated] = useState(false)
+  const activatedRef = useRef(false)
+  const setActivatedBoth = useCallback((v: boolean) => {
+    activatedRef.current = v
+    setActivated(v)
+  }, [])
   // V2.6 — tracked viewport size so OverlayLayer can compute the visible
   // farm-pixel rectangle for viewport culling. Updates only on resize (never
   // during a pan/zoom gesture), so it never triggers per-frame re-renders.
@@ -405,6 +414,8 @@ export default function FarmViewer({
     const vp = viewportRef.current
     if (!vp) return
     const onWheel = (e: WheelEvent) => {
+      // Not activated: let the page scroll normally (no preventDefault).
+      if (!activatedRef.current) return
       e.preventDefault()
       interruptFollow()
       momentumRef.current = null
@@ -423,6 +434,25 @@ export default function FarmViewer({
     vp.addEventListener("wheel", onWheel, { passive: false })
     return () => vp.removeEventListener("wheel", onWheel)
   }, [interruptFollow, zoomTarget])
+
+  // Deactivate on outside click / Escape so page scroll is handed back.
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      const vp = viewportRef.current
+      if (!vp) return
+      const host = vp.parentElement
+      if (host && !host.contains(e.target as Node)) setActivatedBoth(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActivatedBoth(false)
+    }
+    document.addEventListener("pointerdown", onDown, true)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("pointerdown", onDown, true)
+      document.removeEventListener("keydown", onKey)
+    }
+  }, [setActivatedBoth])
 
   // Initial fit and refit when the mission/tiles change, so the complete farm is
   // always visible first. Deliberately NOT triggered on resize, so the current
@@ -468,6 +498,7 @@ export default function FarmViewer({
   const onPointerDown = (e: React.PointerEvent) => {
     const vp = viewportRef.current
     if (!vp) return
+    setActivatedBoth(true)
     try {
       vp.setPointerCapture(e.pointerId)
     } catch {
@@ -604,6 +635,13 @@ export default function FarmViewer({
       ) {
         animateTo(clamped) // settle back from an over-drag
       } else if (Math.hypot(vx, vy) >= MOMENTUM_START_SPEED) {
+        // Cap release speed so a fast flick never flings the farm across screen.
+        const sp = Math.hypot(vx, vy)
+        const cap = 900
+        if (sp > cap) {
+          vx = (vx / sp) * cap
+          vy = (vy / sp) * cap
+        }
         momentumRef.current = { vx, vy }
         startRaf()
       } else {
@@ -675,12 +713,15 @@ export default function FarmViewer({
           position: "absolute",
           inset: 0,
           overflow: "hidden",
-          background: "#0b0f0b",
+          background: "var(--color-surface-sunken)",
+          boxShadow: activated ? "inset 0 0 0 2px var(--color-accent)" : "none",
+          transition: "box-shadow 200ms ease-out",
           cursor: dragging ? "grabbing" : "grab",
           touchAction: "none",
           userSelect: "none",
           WebkitUserSelect: "none",
         }}
+        title={activated ? undefined : "Click to activate map zoom and pan"}
       >
         <div
           ref={stageRef}

@@ -199,6 +199,57 @@ export default function RobotLayer({
         )
       })()}
 
+      {/* Visit-order badges: the planner's nearest-neighbour sequence, numbered
+          on the map (dock excluded) so the route order is legible at a glance.
+          Completed stops swap the number for a check. */}
+      {(() => {
+        let n = 0
+        const completedItems = new Set(robot?.completed_item_ids ?? [])
+        return plan
+          .filter((w) => w.kind === "tree")
+          .map((w) => {
+            n += 1
+            const num = w.visit_order ?? n
+            const done =
+              w.mission_item_id != null && completedItems.has(w.mission_item_id)
+            return (
+              <div
+                key={`visit-${num}-${w.mission_item_id ?? "x"}`}
+                style={{
+                  position: "absolute",
+                  left: w.x,
+                  top: w.y,
+                  transform: `translate(35%, -150%) scale(${inv})`,
+                  zIndex: 2,
+                  pointerEvents: "none",
+                }}
+              >
+                <div
+                  style={{
+                    minWidth: 22,
+                    height: 22,
+                    padding: "0 5px",
+                    borderRadius: 999,
+                    background: done ? "var(--color-accent)" : "rgba(255,255,255,0.92)",
+                    border: "2px solid var(--color-accent)",
+                    color: done ? "#fff" : "var(--color-accent-deep)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 11,
+                    fontWeight: 800,
+                    lineHeight: 1,
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                    boxShadow: "0 1px 4px rgba(0,0,0,0.35)",
+                  }}
+                >
+                  {done ? "✓" : num}
+                </div>
+              </div>
+            )
+          })
+      })()}
+
       {/* Tree highlights (accent rings on top of the existing OverlayLayer boxes).
           The destination ring gets a soft pulse: the positioning wrapper keeps
           the counter-scale transform, the inner node animates pure scale/opacity

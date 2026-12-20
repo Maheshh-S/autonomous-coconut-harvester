@@ -66,7 +66,7 @@ function FarmMosaic({
         position: "relative",
         width,
         height,
-        background: "#0b0f0b",
+        background: "var(--color-surface-sunken)",
         overflow: "hidden",
       }}
     >
@@ -97,8 +97,8 @@ function FarmMosaic({
               top: p.y,
               width: p.w,
               height: p.h,
-              background: "#1a241a",
-              color: "#6b7d6b",
+              background: "var(--color-surface-2)",
+              color: "var(--color-text-faint)",
               fontSize: 11,
               display: "flex",
               alignItems: "center",

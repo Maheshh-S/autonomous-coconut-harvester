@@ -78,6 +78,15 @@ export function useRobotSimulation(missionId: number | null) {
     if (!curRef.current) {
       // Snap on first sighting / after a reset so we don't slide in from 0,0.
       curRef.current = { ...targetRef.current }
+    } else {
+      // Snap-if-far: at high speed factors one tick moves the robot hundreds
+      // of farm pixels, and a spring chasing that reads as "marker at the
+      // wrong tree". Glide only small inter-tick steps; teleport big jumps.
+      const dx = targetRef.current.x - curRef.current.x
+      const dy = targetRef.current.y - curRef.current.y
+      if (Math.hypot(dx, dy) > 120) {
+        curRef.current = { ...targetRef.current }
+      }
     }
     batteryRef.current = robot.battery_pct
     // Always reflect the authoritative snapshot's non-position fields immediately
